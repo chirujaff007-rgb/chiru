@@ -76,6 +76,10 @@ try {
   report.checks.motionCanvasPresent = report.viewports.desktop.dimensions.canvasPresent;
   report.checks.twoSupportChannels = report.viewports.desktop.dimensions.supportLinks.length >= 2;
 
+  // Return to the top after section screenshots before testing the header menu.
+  await desktop.page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await desktop.page.waitForTimeout(350);
+
   // Check navigation open/close on desktop.
   await desktop.page.locator('.menu-toggle').click();
   report.checks.navigationOpens = await desktop.page.locator('.menu-panel').evaluate(el => el.classList.contains('open'));
