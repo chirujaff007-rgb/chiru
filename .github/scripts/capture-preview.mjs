@@ -50,8 +50,13 @@ try {
     }));
     report.viewports[name].dimensions = dimensions;
 
-    await page.screenshot({ path: path.join(out, name + '-hero.png'), fullPage: false, animations: 'disabled' });
-    await page.screenshot({ path: path.join(out, name + '-full-page.png'), fullPage: true, animations: 'disabled', timeout: 60000 });
+    await page.screenshot({ path: path.join(out, name + '-hero.png'), fullPage: false, animations: 'disabled', timeout: 30000 });
+    for (const sectionName of ['work', 'brands', 'production', 'motion-lab', 'support']) {
+      const section = page.locator('#' + sectionName);
+      if (await section.count()) {
+        await section.screenshot({ path: path.join(out, name + '-' + sectionName + '.png'), animations: 'disabled', timeout: 30000 });
+      }
+    }
 
     return { page, dimensions };
   }
